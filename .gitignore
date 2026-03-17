@@ -1,0 +1,14 @@
+.DS_Store
+
+# Operator output — real documents should never live inside this repo
+output/
+!output/.gitkeep
+
+# Batch-generated fixtures are reproducible; don't track the PDFs themselves
+fixtures/**/*.pdf
+fixtures/**/*.manifest.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo

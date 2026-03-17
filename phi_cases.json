@@ -1,0 +1,48 @@
+[
+  {
+    "case_id": "case-001",
+    "seed": 42,
+    "jitter_pct": 0.07,
+    "notes": "Power wheelchair, moderate OSA, CKD stage 3",
+    "known_phi": {
+      "patient_full_name":   "John A. Doe",
+      "patient_first_name":  "John",
+      "patient_last_name":   "Doe",
+      "patient_address":     "1847 Maple Street",
+      "patient_mrn":         "CHI-00847291",
+      "provider_full_name":  "Dr. Sarah M. Brightwell, MD",
+      "referring_provider":  "Dr. Alan Torres, MD",
+      "facility_name":       "Chicago Rehabilitation Associates",
+      "lab_name":            "Northwestern Memorial Lab",
+      "ancillary_facility":  "Springfield Sleep Diagnostics Center",
+      "payor_name":          "Blue Cross Blue Shield of Illinois",
+      "supplier_name":       "Acme Medical Supply, Inc.",
+      "extra_strings": {
+        "Rush University Medical Center": "Shelbyville Medical Center",
+        "Jane Doe": "Maude Flanders"
+      }
+    },
+    "documents": [
+      { "path": "sample_cmn.pdf",   "doc_hint": "cmn"   },
+      { "path": "sample_lab.pdf",   "doc_hint": "lab"   },
+      { "path": "sample_sleep.pdf", "doc_hint": "sleep" },
+      { "path": "sample_soap.pdf",  "doc_hint": "soap"  }
+    ]
+  },
+  {
+    "case_id": "case-002",
+    "notes": "Different patient, random seed — demonstrates multi-case batch",
+    "known_phi": {
+      "patient_full_name":  "Maria E. Rodriguez",
+      "patient_first_name": "Maria",
+      "patient_last_name":  "Rodriguez",
+      "patient_address":    "2910 W. Fullerton Ave",
+      "provider_full_name": "Dr. James K. Nguyen, MD",
+      "facility_name":      "Northwestern Neurological Institute",
+      "payor_name":         "Aetna Health Illinois"
+    },
+    "documents": [
+      { "path": "sample_soap.pdf", "doc_hint": "soap" }
+    ]
+  }
+]
