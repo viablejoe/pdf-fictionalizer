@@ -153,6 +153,44 @@ Pick any number for the seed — just use the same one for the whole case.
 
 ---
 
+## Mac app (drag-and-drop)
+
+If you prefer not to use the terminal for every document, you can set up a
+drag-and-drop app using Automator. Once built, you drop a PDF onto the icon
+and a Terminal window opens automatically with the review flow ready to go.
+
+**One-time setup (takes about 2 minutes):**
+
+1. Open **Automator** (search for it in Spotlight)
+2. Choose **New Document**, then select **Application**
+3. In the search bar at the top-left, type `run shell script`
+4. Double-click **Run Shell Script** to add it to the workflow
+5. Set the two dropdowns to:
+   - **Shell:** `/bin/zsh`
+   - **Pass input:** `as arguments`
+6. Replace the placeholder text in the script box with this one line
+   (replacing the path with the actual location of your `pdf-fictionalizer` folder):
+   ```
+   /path/to/pdf-fictionalizer/deid_droplet.sh "$@"
+   ```
+   For example, if the folder is on your Desktop:
+   ```
+   ~/Desktop/pdf-fictionalizer/deid_droplet.sh "$@"
+   ```
+7. Choose **File → Save**, name it `De-identify PDF`, and save it to your
+   Desktop or Applications folder
+
+**To use it:** drag one or more PDFs onto the `De-identify PDF` app icon.
+A Terminal window opens for each document. Work through the review, press
+Enter to confirm, and a macOS notification appears when the file is saved.
+
+The de-identified file is saved alongside the original with `_deid` added:
+```
+patient_cmn_2025.pdf  →  patient_cmn_2025_deid.pdf
+```
+
+---
+
 ## Spot-checking the output
 
 Always open the de-identified PDF and scan it before marking it as done.

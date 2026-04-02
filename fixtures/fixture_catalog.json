@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-03-17T16:21:13.891665+00:00",
+  "generated_utc": "2026-04-02T17:17:22.620427+00:00",
   "cases_file": "phi_cases.json",
   "out_dir": "fixtures",
   "total_cases": 2,
@@ -17,15 +17,15 @@
       "doc_type_detected": "cmn",
       "input_file": "sample_cmn.pdf",
       "output_file": "fixtures/case-001/sample_cmn_deid.pdf",
-      "output_sha256": "2f7a7f82c2a3f086ba4c758e2b03597753bde7186e9cd57a653bb7cfe569a311",
+      "output_sha256": "994757f582d9201356dd81bf33c24ddae150e5b4a3d302d32c8cd96d8c3f3037",
       "pages": 1,
       "native_pages": 1,
       "scanned_pages": 0,
       "phi_spans": 45,
       "fictional_patient": "Homer Simpson",
       "fictional_provider": "Dr. Bernice Hibbert",
-      "processed_utc": "2026-03-17T16:21:12.982028+00:00",
-      "elapsed_sec": 0.17
+      "processed_utc": "2026-04-02T17:17:21.670273+00:00",
+      "elapsed_sec": 0.18
     },
     {
       "case_id": "case-001",
@@ -36,15 +36,15 @@
       "doc_type_detected": "lab",
       "input_file": "sample_lab.pdf",
       "output_file": "fixtures/case-001/sample_lab_deid.pdf",
-      "output_sha256": "2a9d4181a90711e22c45ade095751e92abb8f8bc6c8e097366386a2902c96bef",
+      "output_sha256": "f7bd45613f86272a254a70503cfc9cd5f0fae1c79e3b5ec4fc27e79584b16c89",
       "pages": 2,
       "native_pages": 2,
       "scanned_pages": 0,
       "phi_spans": 46,
       "fictional_patient": "Homer Simpson",
       "fictional_provider": "Dr. Bernice Hibbert",
-      "processed_utc": "2026-03-17T16:21:13.150473+00:00",
-      "elapsed_sec": 0.17
+      "processed_utc": "2026-04-02T17:17:21.851704+00:00",
+      "elapsed_sec": 0.18
     },
     {
       "case_id": "case-001",
@@ -55,15 +55,15 @@
       "doc_type_detected": "sleep",
       "input_file": "sample_sleep.pdf",
       "output_file": "fixtures/case-001/sample_sleep_deid.pdf",
-      "output_sha256": "c8e7bf280f4471645904304b7d4aa645de2417e627030d5f38a51e66d4cd7c2d",
+      "output_sha256": "dbf877ddf5e8bd4b87d047c336eb15eb4640d17132d6001154db96495d9b0303",
       "pages": 2,
       "native_pages": 2,
       "scanned_pages": 0,
       "phi_spans": 40,
       "fictional_patient": "Homer Simpson",
       "fictional_provider": "Dr. Bernice Hibbert",
-      "processed_utc": "2026-03-17T16:21:13.357733+00:00",
-      "elapsed_sec": 0.21
+      "processed_utc": "2026-04-02T17:17:22.070408+00:00",
+      "elapsed_sec": 0.22
     },
     {
       "case_id": "case-001",
@@ -74,34 +74,34 @@
       "doc_type_detected": "soap",
       "input_file": "sample_soap.pdf",
       "output_file": "fixtures/case-001/sample_soap_deid.pdf",
-      "output_sha256": "7eee7912dedfa6ed6549bcdbcd496b88a67dcdcb6dd4b84b47b24783ca3f34b2",
+      "output_sha256": "a6f8f650941d9c9f6ee34eacae9e92da895fe4b935914a7cb7f02978513b2196",
       "pages": 1,
       "native_pages": 1,
       "scanned_pages": 0,
       "phi_spans": 49,
       "fictional_patient": "Homer Simpson",
       "fictional_provider": "Dr. Bernice Hibbert",
-      "processed_utc": "2026-03-17T16:21:13.622840+00:00",
-      "elapsed_sec": 0.26
+      "processed_utc": "2026-04-02T17:17:22.337109+00:00",
+      "elapsed_sec": 0.27
     },
     {
       "case_id": "case-002",
-      "seed": 9806109,
-      "date_offset_days": 22,
+      "seed": 5637819,
+      "date_offset_days": 33,
       "jitter_pct": 0.07,
       "doc_hint": "soap",
       "doc_type_detected": "soap",
       "input_file": "sample_soap.pdf",
       "output_file": "fixtures/case-002/sample_soap_deid.pdf",
-      "output_sha256": "de917a6cee16923ee8e2dc2e362203f161b411e2cec1da4605f559d8e1497218",
+      "output_sha256": "cb82dd8c8c138d62777a2fd4638c2905599888ab955615d7be5d19939280547f",
       "pages": 1,
       "native_pages": 1,
       "scanned_pages": 0,
       "phi_spans": 41,
-      "fictional_patient": "Kent Brockman",
-      "fictional_provider": "Dr. Julius Hibbert",
-      "processed_utc": "2026-03-17T16:21:13.891643+00:00",
-      "elapsed_sec": 0.27
+      "fictional_patient": "Lisa Simpson",
+      "fictional_provider": "Dr. Cletus Spuckler",
+      "processed_utc": "2026-04-02T17:17:22.620405+00:00",
+      "elapsed_sec": 0.28
     }
   ],
   "error_list": []

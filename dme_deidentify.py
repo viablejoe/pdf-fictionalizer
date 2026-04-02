@@ -32,6 +32,8 @@ Usage:
             [--seed N] [--manifest] [--phi-json phi.json] [--quiet]
 
 Requirements:  pip install pypdf pdfplumber reportlab
+Optional:      pip install pyobjc-framework-Vision pyobjc-framework-Quartz Pillow
+               (enables Apple Vision OCR for scanned / fax-to-PDF pages on macOS)
 """
 
 import argparse
@@ -52,6 +54,16 @@ from pypdf.generic import DecodedStreamObject
 from reportlab.lib import colors
 from reportlab.pdfgen import canvas as rl_canvas
 from reportlab.pdfbase.pdfmetrics import stringWidth
+
+# Apple Vision OCR — optional, macOS only.
+# Enables PHI detection on scanned / fax-to-PDF pages that have no text layer.
+# Falls back gracefully (HAS_VISION_OCR = False) if pyobjc is not installed.
+try:
+    import vision_ocr
+    HAS_VISION_OCR = vision_ocr.HAS_VISION
+except ImportError:
+    vision_ocr     = None  # type: ignore[assignment]
+    HAS_VISION_OCR = False
 
 # =========================================================================
 # 1 . FICTIONAL UNIVERSE DATA
@@ -659,13 +671,20 @@ def _safe_accession(m: re.Match, cfg: FictionConfig,
 
 
 def find_phi_spans(plumber_page, cfg: FictionConfig,
-                   known_map: dict) -> list[PhiSpan]:
+                   known_map: dict,
+                   ocr_words: Optional[list] = None) -> list[PhiSpan]:
     page_h = float(plumber_page.height)
-    words  = plumber_page.extract_words(
-        extra_attrs=['fontname', 'size'],
-        keep_blank_chars=False,
-        use_text_flow=True,
-    )
+    # ocr_words is supplied for scanned pages where pdfplumber has no text layer.
+    # When provided it must be in pdfplumber extract_words() format:
+    # {'text', 'x0', 'x1', 'top', 'bottom', 'fontname', 'size'}
+    if ocr_words is not None:
+        words = ocr_words
+    else:
+        words = plumber_page.extract_words(
+            extra_attrs=['fontname', 'size'],
+            keep_blank_chars=False,
+            use_text_flow=True,
+        )
     if not words:
         return []
 
@@ -900,8 +919,13 @@ def process_pdf(input_path: Path, output_path: Path,
         for i, pp in enumerate(pdf.pages):
             pw       = float(pp.width)
             ph       = float(pp.height)
-            has_text = bool(pp.extract_words())
-            spans    = find_phi_spans(pp, cfg, known_map)
+            has_text  = bool(pp.extract_words())
+            ocr_words = None
+            if not has_text and HAS_VISION_OCR:
+                ocr_words = vision_ocr.ocr_pdf_page(reader.pages[i], pw, ph)
+                if ocr_words and verbose:
+                    print(f"    Vision OCR p{i+1}: {len(ocr_words)} words")
+            spans = find_phi_spans(pp, cfg, known_map, ocr_words=ocr_words)
             if cfg.jitter_pct > 0:
                 spans = apply_jitter_to_spans(spans, pp, cfg)
             total_phi += len(spans)
